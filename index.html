@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#635bdb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>StudyMate 4.0</title>
+<style>
+:root{--bg:#f5f6fc;--panel:#fff;--text:#202238;--muted:#74778d;--primary:#635bdb;--soft:#eeedff;--line:#e8e9f2;--good:#16865c;--danger:#d64d61;--shadow:0 8px 28px #25254a0c}
+body.dark{--bg:#141522;--panel:#202235;--text:#f2f2fa;--muted:#a7a9bd;--primary:#9b94ff;--soft:#302e50;--line:#35374d;--good:#52c99a;--danger:#ff8292;--shadow:0 8px 28px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;transition:.2s}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;background:var(--soft);color:var(--primary);font-weight:650}
+button.primary{background:var(--primary);color:white}button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}button.danger{color:var(--danger);background:transparent}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:15px max(18px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px}.logo{width:39px;height:39px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:22px}
+.wrap{max-width:1100px;margin:auto;padding:22px 18px 60px}.welcome{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:8px 0 22px}.welcome h1{font-size:25px;margin:0 0 4px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow);min-width:0}.stat{font-size:28px;font-weight:850;margin:7px 0 2px}.stat-icon{font-size:22px}.section{margin-top:22px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.section h2{font-size:18px;margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.task,.period{padding:12px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.task:last-child,.period:last-child{border:0}.task-title{font-weight:700}.pill{display:inline-block;border-radius:30px;background:var(--soft);color:var(--primary);font-size:12px;padding:4px 9px}.overdue{color:var(--danger)}.empty{color:var(--muted);padding:18px 0;text-align:center}.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 18px}.tabs button{white-space:nowrap}.tabs button.active{background:var(--primary);color:#fff}.view{display:none}.view.active{display:block}
+input,select{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--text);outline:none}label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.form-actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}.timer{text-align:center;padding:24px}.clock{font-size:52px;font-weight:850;letter-spacing:2px;margin:12px}.timer-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.progress{height:9px;background:var(--soft);border-radius:20px;overflow:hidden;margin:10px 0}.progress span{height:100%;display:block;background:var(--primary);width:0;transition:width .2s}.small{font-size:12px}.hidden{display:none!important}.settings-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);gap:15px}
+#splash{position:fixed;inset:0;background:var(--primary);color:white;display:grid;place-items:center;z-index:20;text-align:center;transition:opacity .35s}#splash.hide{opacity:0;pointer-events:none}.splash-inner{font-size:22px;font-weight:800}.splash-logo{font-size:58px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.welcome h1{font-size:22px}.card{padding:14px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.stat{font-size:24px}}
+</style>
+</head>
+<body>
+<div id="splash"><div class="splash-inner"><div class="splash-logo" id="splashIcon">📚</div><div id="splashName">StudyMate</div><div class="small">Your study companion</div></div></div>
+<header><div class="brand"><div class="logo" id="brandIcon">📚</div><span id="brandName">StudyMate</span><span class="pill">4.0</span></div><button class="ghost" id="themeBtn" aria-label="Toggle dark mode">🌙</button></header>
+<main class="wrap">
+<div class="welcome"><div><h1 id="greeting">Good day! 👋</h1><div class="muted">Small steps make big progress.</div></div><span class="pill" id="today"></span></div>
+<nav class="tabs">
+<button class="active" data-view="dashboard">Dashboard</button><button data-view="homework">Homework</button><button data-view="timetable">Timetable</button><button data-view="focus">Study timer</button><button data-view="settings">Settings</button>
+</nav>
+<section class="view active" id="dashboard">
+<div class="grid">
+<div class="card"><div class="stat-icon">📝</div><div class="stat" id="pendingStat">0</div><div class="muted">Pending homework</div></div>
+<div class="card"><div class="stat-icon">✅</div><div class="stat" id="doneStat">0</div><div class="muted">Completed tasks</div></div>
+<div class="card"><div class="stat-icon">⏱️</div><div class="stat" id="minutesStat">0</div><div class="muted">Focus minutes</div></div>
+</div>
+<div class="section two">
+<div class="card"><div class="section-head"><h2>📌 Upcoming homework</h2><button data-go="homework">View all</button></div><div id="dashTasks"></div></div>
+<div class="card"><div class="section-head"><h2>📅 Today's timetable</h2><button data-go="timetable">View all</button></div><div id="dashPeriods"></div></div>
+</div>
+<div class="section card"><div class="section-head"><h2>🎯 Study progress</h2><span class="muted small" id="progressLabel">0% completed</span></div><div class="progress"><span id="progressBar"></span></div><div class="muted small">Based on all homework tasks you've added.</div></div>
+<div class="section card"><h2>🎓 Exam countdown</h2><div class="formgrid"><div><label for="examName">Exam name</label><input id="examName" placeholder="e.g. Science exam"></div><div><label for="examDate">Exam date</label><input id="examDate" type="date"></div></div><div class="form-actions"><button class="primary" id="saveExam">Save countdown</button></div><h2 class="stat" id="examCountdown">No exam set</h2><div class="muted small" id="examCaption">Add an exam date to see your countdown.</div></div>
+</section>
+<section class="view" id="homework">
+<div class="card"><div class="section-head"><h2 id="taskFormTitle">➕ Add homework</h2><span class="muted small">Your tasks stay saved on this device</span></div>
+<form id="taskForm"><input type="hidden" id="taskId"><div class="formgrid"><div><label for="taskTitle">Homework title</label><input id="taskTitle" required placeholder="Read chapter 3"></div><div><label for="taskSubject">Subject</label><input id="taskSubject" required placeholder="Science"></div><div><label for="taskDue">Deadline</label><input id="taskDue" type="date"></div><div><label for="taskPriority">Priority</label><select id="taskPriority"><option>Normal</option><option>Important</option><option>High</option></select></div></div><div class="form-actions"><button class="primary" type="submit" id="taskSubmit">Add homework</button><button type="button" class="ghost hidden" id="cancelTask">Cancel edit</button></div></form></div>
+<div class="section card"><div class="section-head"><h2>All homework</h2><span class="pill" id="taskCount">0 tasks</span></div><div id="taskList"></div></div>
+</section>
+<section class="view" id="timetable">
+<div class="card"><div class="section-head"><h2 id="periodFormTitle">➕ Add a period</h2><span class="muted small">Create your own timetable</span></div>
+<form id="periodForm"><input type="hidden" id="periodId"><div class="formgrid"><div><label for="periodDay">Day</label><select id="periodDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div><div><label for="periodSubject">Subject / activity</label><input id="periodSubject" required placeholder="Mathematics"></div><div><label for="periodStart">Start time</label><input id="periodStart" type="time" required></div><div><label for="periodEnd">End time</label><input id="periodEnd" type="time" required></div></div><div class="form-actions"><button class="primary" type="submit" id="periodSubmit">Add period</button><button type="button" class="ghost hidden" id="cancelPeriod">Cancel edit</button></div></form></div>
+<div class="section card"><div class="section-head"><h2>Weekly timetable</h2></div><div id="periodList"></div></div>
+</section>
+<section class="view" id="focus">
+<div class="card timer"><div class="muted">FOCUS SESSION</div><div class="clock" id="clock">25:00</div><div class="muted" id="timerStatus">Ready when you are.</div><div class="timer-actions" style="margin-top:18px"><button class="primary" id="timerStart">Start</button><button id="timerPause">Pause</button><button class="ghost" id="timerReset">Reset</button></div><div style="max-width:360px;margin:20px auto 0"><label for="focusLength">Session length (minutes)</label><input id="focusLength" type="number" min="1" max="180" value="25"></div></div>
+<div class="section grid"><div class="card"><div class="stat" id="sessionsStat">0</div><div class="muted">Sessions completed</div></div><div class="card"><div class="stat" id="focusTotal">0</div><div class="muted">Total focus minutes</div></div><div class="card"><div class="stat" id="streakStat">0</div><div class="muted">Study days</div></div></div>
+</section>
+<section class="view" id="settings">
+<div class="card"><h2>⚙️ App settings</h2><div class="settings-row"><div><b>Dark mode</b><div class="muted small">Use a darker appearance</div></div><button id="themeBtn2">Toggle</button></div>
+<div class="settings-row"><div><b>App name</b><div class="muted small">Change the name shown in the header</div></div><input id="appNameInput" style="max-width:150px" maxlength="24" placeholder="StudyMate"></div>
+<div class="settings-row"><div><b>App icon</b><div class="muted small">Choose an emoji for your app</div></div><input id="appIconInput" style="max-width:90px" maxlength="4" value="📚"></div>
+<div class="form-actions"><button class="primary" id="saveIdentity">Save identity</button><button class="ghost" id="exportData">Export backup</button><button class="ghost" id="importBtn">Import backup</button><input type="file" id="importFile" accept="application/json" class="hidden"></div>
+<p class="muted small">Your information is stored locally in this browser on this device. Export a backup before clearing browser data.</p></div>
+<div class="section card"><h2>About StudyMate 4.0</h2><p class="muted">Dashboard • Editable timetable • Homework deadlines • Dark mode • Exam countdown • Focus timer • Offline-ready local storage.</p></div>
+</section>
+<footer>Made for learning • StudyMate 4.0</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='studymate40_data';
+const defaults={tasks:[],periods:[],minutes:0,sessions:0,studyDays:[],examName:'',examDate:'',dark:false,appName:'StudyMate',appIcon:'📚'};
+let data;try{data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){data={...defaults}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateText(s){if(!s)return 'No deadline';return new Date(s+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short'})}
+function todayName(){return new Date().toLocaleDateString('en-US',{weekday:'long'})}
+function render(){
+ document.body.classList.toggle('dark',!!data.dark);$('brandName').textContent=data.appName;$('brandIcon').textContent=data.appIcon;$('splashName').textContent=data.appName;$('splashIcon').textContent=data.appIcon;
+ $('themeBtn').textContent=data.dark?'☀️':'🌙';$('themeBtn2').textContent=data.dark?'Turn light on':'Turn dark on';
+ $('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+ $('greeting').textContent=(new Date().getHours()<12?'Good morning':new Date().getHours()<18?'Good afternoon':'Good evening')+'! 👋';
+ const pending=data.tasks.filter(t=>!t.done),done=data.tasks.filter(t=>t.done),pct=data.tasks.length?Math.round(done.length/data.tasks.length*100):0;
+ $('pendingStat').textContent=pending.length;$('doneStat').textContent=done.length;$('minutesStat').textContent=data.minutes;
+ $('progressLabel').textContent=pct+'% completed';$('progressBar').style.width=pct+'%';
+ $('taskCount').textContent=data.tasks.length+' tasks';$('sessionsStat').textContent=data.sessions;$('focusTotal').textContent=data.minutes;$('streakStat').textContent=data.studyDays.length;
+ const taskHTML=t=>`<div class="task"><div style="min-width:0"><div class="task-title" style="${t.done?'text-decoration:line-through;opacity:.6':''}">${esc(t.title)}</div><div class="muted small">${esc(t.subject)} · <span class="${t.due&&t.due<new Date().toISOString().slice(0,10)&&!t.done?'overdue':''}">${dateText(t.due)}</span> · ${esc(t.priority)}</div></div><span class="pill">${t.done?'Done':'Pending'}</span></div>`;
+ $('dashTasks').innerHTML=pending.length?pending.slice().sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).slice(0,4).map(taskHTML).join(''):'<div class="empty">No pending homework. Great work!</div>';
+ $('taskList').innerHTML=data.tasks.length?data.tasks.slice().sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).map(t=>`<div class="task"><div style="min-width:0;flex:1"><div class="task-title" style="${t.done?'text-decoration:line-through;opacity:.6':''}">${esc(t.title)}</div><div class="muted small">${esc(t.subject)} · <span class="${t.due&&t.due<new Date().toISOString().slice(0,10)&&!t.done?'overdue':''}">${dateText(t.due)}</span> · ${esc(t.priority)}</div></div><div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><button data-task-done="${t.id}">${t.done?'Undo':'Done'}</button><button data-task-edit="${t.id}">Edit</button><button class="danger" data-task-del="${t.id}">✕</button></div></div>`).join(''):'<div class="empty">No homework yet. Add your first task above.</div>';
+ const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+ const periodHTML=p=>`<div class="period"><div><b>${esc(p.start)}–${esc(p.end)} · ${esc(p.subject)}</b><div class="muted small">${esc(p.day)}</div></div><div style="display:flex;gap:5px"><button data-period-edit="${p.id}">Edit</button><button class="danger" data-period-del="${p.id}">✕</button></div></div>`;
+ $('periodList').innerHTML=days.map(d=>{let arr=data.periods.filter(p=>p.day===d).sort((a,b)=>a.start.localeCompare(b.start));return arr.length?`<h3>${d}</h3>${arr.map(periodHTML).join('')}`:''}).join('')||'<div class="empty">No periods added yet.</div>';
+ const todayPeriods=data.periods.filter(p=>p.day===todayName()).sort((a,b)=>a.start.localeCompare(b.start));
+ $('dashPeriods').innerHTML=todayPeriods.length?todayPeriods.map(p=>`<div class="period"><b>${esc(p.start)} · ${esc(p.subject)}</b><span class="muted small">${esc(p.end)}</span></div>`).join(''):'<div class="empty">No periods scheduled today.</div>';
+ $('examName').value=data.examName;$('examDate').value=data.examDate;
+ if(data.examDate){let n=Math.ceil((new Date(data.examDate+'T00:00:00')-new Date(new Date().toDateString()))/86400000);$('examCountdown').textContent=n>0?n+' days to go':n===0?'Exam day is today!':'Exam date has passed';$('examCaption').textContent=data.examName||'Your exam countdown'}else{$('examCountdown').textContent='No exam set';$('examCaption').textContent='Add an exam date to see your countdown.'}
+ $('appNameInput').value=data.appName;$('appIconInput').value=data.appIcon;
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function showView(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id===v));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));window.scrollTo(0,0)}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
+function toggleTheme(){data.dark=!data.dark;save()}$('themeBtn').onclick=toggleTheme;$('themeBtn2').onclick=toggleTheme;
+$('taskForm').onsubmit=e=>{e.preventDefault();let id=$('taskId').value;let item={id:id||String(Date.now()),title:$('taskTitle').value.trim(),subject:$('taskSubject').value.trim(),due:$('taskDue').value,priority:$('taskPriority').value,done:id?(data.tasks.find(t=>t.id===id)?.done||false):false};if(id)data.tasks=data.tasks.map(t=>t.id===id?item:t);else data.tasks.push(item);e.target.reset();$('taskId').value='';$('taskFormTitle').textContent='➕ Add homework';$('taskSubmit').textContent='Add homework';$('cancelTask').classList.add('hidden');save()};
+$('cancelTask').onclick=()=>{$('taskForm').reset();$('taskId').value='';$('taskFormTitle').textContent='➕ Add homework';$('taskSubmit').textContent='Add homework';$('cancelTask').classList.add('hidden')};
+$('taskList').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let id=b.dataset.taskDone||b.dataset.taskEdit||b.dataset.taskDel;let t=data.tasks.find(x=>x.id===id);if(!t)return;if(b.dataset.taskDone!==undefined){t.done=!t.done;save()}else if(b.dataset.taskDel!==undefined){if(confirm('Delete this homework task?')){data.tasks=data.tasks.filter(x=>x.id!==id);save()}}else{$('taskId').value=t.id;$('taskTitle').value=t.title;$('taskSubject').value=t.subject;$('taskDue').value=t.due;$('taskPriority').value=t.priority;$('taskFormTitle').textContent='✏️ Edit homework';$('taskSubmit').textContent='Save changes';$('cancelTask').classList.remove('hidden');window.scrollTo(0,0)}});
+$('periodForm').onsubmit=e=>{e.preventDefault();let id=$('periodId').value,start=$('periodStart').value,end=$('periodEnd').value;if(end<=start){alert('End time must be later than start time.');return}let p={id:id||String(Date.now()),day:$('periodDay').value,subject:$('periodSubject').value.trim(),start,end};if(id)data.periods=data.periods.map(x=>x.id===id?p:x);else data.periods.push(p);e.target.reset();$('periodId').value='';$('periodFormTitle').textContent='➕ Add a period';$('periodSubmit').textContent='Add period';$('cancelPeriod').classList.add('hidden');save()};
+$('cancelPeriod').onclick=()=>{$('periodForm').reset();$('periodId').value='';$('periodFormTitle').textContent='➕ Add a period';$('periodSubmit').textContent='Add period';$('cancelPeriod').classList.add('hidden')};
+$('periodList').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let id=b.dataset.periodEdit||b.dataset.periodDel,p=data.periods.find(x=>x.id===id);if(!p)return;if(b.dataset.periodDel!==undefined){if(confirm('Delete this period?')){data.periods=data.periods.filter(x=>x.id!==id);save()}}else{$('periodId').value=p.id;$('periodDay').value=p.day;$('periodSubject').value=p.subject;$('periodStart').value=p.start;$('periodEnd').value=p.end;$('periodFormTitle').textContent='✏️ Edit period';$('periodSubmit').textContent='Save changes';$('cancelPeriod').classList.remove('hidden');window.scrollTo(0,0)}});
+$('saveExam').onclick=()=>{data.examName=$('examName').value.trim();data.examDate=$('examDate').value;save()};
+let remaining=25*60,interval=null;
+function showClock(){$('clock').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+function resetTimer(){clearInterval(interval);interval=null;remaining=Math.max(1,Math.min(180,Number($('focusLength').value)||25))*60;$('timerStatus').textContent='Ready when you are.';$('timerStart').disabled=false;showClock()}
+$('focusLength').onchange=resetTimer;
+$('timerStart').onclick=()=>{if(interval)return;$('timerStatus').textContent='Focus time — you can do it!';$('timerStart').disabled=true;interval=setInterval(()=>{remaining--;showClock();if(remaining<=0){clearInterval(interval);interval=null;data.sessions++;data.minutes+=Math.max(1,Math.min(180,Number($('focusLength').value)||25));let d=new Date().toISOString().slice(0,10);if(!data.studyDays.includes(d))data.studyDays.push(d);save();$('timerStatus').textContent='Session complete! Take a short break.';$('timerStart').disabled=false;try{if(navigator.vibrate)navigator.vibrate([150,80,150])}catch(e){}resetTimer()}},1000)};
+$('timerPause').onclick=()=>{clearInterval(interval);interval=null;$('timerStart').disabled=false;$('timerStatus').textContent='Paused. Resume when ready.'};
+$('timerReset').onclick=resetTimer;
+$('saveIdentity').onclick=()=>{data.appName=$('appNameInput').value.trim()||'StudyMate';data.appIcon=$('appIconInput').value.trim()||'📚';save()};
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='studymate-backup.json';a.click();URL.revokeObjectURL(url)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());data={...defaults,...x};save();alert('Backup imported successfully.')}catch(err){alert('That backup file could not be read.')}e.target.value=''};
+render();showClock();setTimeout(()=>$('splash').classList.add('hide'),900);
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+</script>
+</body></html>
